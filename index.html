@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Année Zéro</title>
+<meta name="description" content="Année Zéro — Aucun endroit sûr. Série en dix épisodes, format vertical. Centre spatial de Kourou, Guyane française. Un projet de Pól Ó Géibheannaigh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Martian+Mono:wght@300;400;600&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#A9B4B9; --paper-lo:#96A3AA; --ink:#0A1116; --steel:#4F6E85;
+  --peach:#E4B79B; --hair:rgba(10,17,22,.42); --soft:#334855; --night:#0E151A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night)}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  max-width:1100px;margin:0 auto;position:relative;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(180deg,rgba(10,17,22,.05) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 45%,rgba(26,48,64,.30) 100%)}
+.mono{font-family:"Martian Mono",ui-monospace,monospace;text-transform:uppercase}
+.wrap{padding:0 clamp(20px,5vw,62px)}
+a{color:inherit}
+
+header.reg{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+  border-bottom:1px solid var(--hair);padding:28px 0 14px;font-size:9.5px;line-height:1.9;letter-spacing:.2em}
+header.reg .r{text-align:right;color:#243743}
+.tick{display:inline-block;width:5px;height:5px;background:var(--ink);margin-right:9px;vertical-align:middle;transform:translateY(-1px)}
+.lang{display:inline-flex;gap:0;border:1px solid var(--ink);margin-top:6px}
+.lang button{font:inherit;letter-spacing:.2em;background:none;border:0;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.hero{display:grid;grid-template-columns:minmax(0,328px) 1fr;gap:clamp(22px,4vw,44px);padding-top:38px}
+.photo{position:relative;aspect-ratio:328/394;border:1px solid var(--hair);background:var(--paper-lo);overflow:hidden}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:7px 9px;font-size:8px;letter-spacing:.22em;background:rgba(10,17,22,.9);color:var(--paper)}
+.corner{position:absolute;width:11px;height:11px;border:1px solid var(--ink);opacity:.55}
+.corner.tl{top:7px;left:7px;border-right:0;border-bottom:0}.corner.tr{top:7px;right:7px;border-left:0;border-bottom:0}
+.rec{position:absolute;top:9px;right:24px;font-size:8px;letter-spacing:.22em;color:var(--ink)}
+.rec i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--peach);margin-right:6px;animation:b 1.6s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+
+.fields .row{border-bottom:1px solid rgba(10,17,22,.22);padding-bottom:11px;margin-bottom:13px}
+.k{font-size:8.5px;letter-spacing:.24em;color:var(--soft);display:block;margin-bottom:6px}
+.v{font-size:clamp(19px,2.3vw,23px);letter-spacing:.02em}
+.v.rev{font-family:"Martian Mono",monospace;font-size:15px;letter-spacing:.14em;border:1px solid var(--ink);display:inline-block;padding:5px 11px 4px;text-transform:uppercase}
+.v.note{font-style:italic;color:#1D2F3B}
+
+.title{padding:46px 0 10px}
+h1{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 118,"wght" 800;font-weight:800;
+  font-size:clamp(78px,17vw,186px);line-height:.79;letter-spacing:-.028em;text-transform:uppercase}
+.sub{font-family:"Martian Mono",monospace;font-size:clamp(12px,1.7vw,17.5px);letter-spacing:.4em;margin-top:24px;color:#15242D;text-transform:uppercase}
+.tag{font-size:clamp(21px,2.8vw,27px);font-style:italic;margin-top:18px;color:#1D2F3B}
+
+section{border-top:1px solid var(--ink);margin-top:56px;padding-top:12px}
+.sh{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.24em;color:var(--soft);margin-bottom:26px}
+.prose{max-width:62ch;font-size:19px;line-height:1.5}
+.prose p+p{margin-top:14px}
+
+.log .lh,.log .lr{display:grid;grid-template-columns:44px 1fr 90px 210px;gap:16px;align-items:center}
+.log .lh{font-size:8px;letter-spacing:.24em;color:var(--soft);border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.log .lh span:nth-child(n+3),.log .lr span:nth-child(n+3){text-align:right}
+.log .lr{padding:8px 0;border-bottom:1px solid rgba(10,17,22,.15);font-family:"Martian Mono",monospace;font-size:11.5px;letter-spacing:.1em}
+.log .lr.last{border-bottom:1px solid var(--ink)}
+.n,.h{color:var(--soft)} .t{text-transform:uppercase}
+.bar{display:block;height:12px;background:var(--ink)}
+.ok{color:#243743}.an{color:var(--steel)}.rv{font-weight:600}
+.nx{color:var(--peach);background:var(--ink);padding:4px 9px 3px;display:inline-block}
+.note2{font-size:9px;letter-spacing:.2em;color:var(--soft);margin-top:12px}
+
+.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.credits .v{font-size:20px}
+.contact a{font-family:"Martian Mono",monospace;font-size:13px;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;
+  border-top:1px solid var(--ink);margin-top:64px;padding:18px 0 34px;font-size:8.5px;letter-spacing:.22em;line-height:2;color:var(--soft)}
+.disc{border:1px solid var(--ink);color:var(--ink);padding:5px 10px 4px;display:inline-block;margin-bottom:6px}
+
+html:not([lang="en"]) [data-l="en"]{display:none!important}
+html[lang="en"] [data-l="fr"]{display:none!important}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .photo{max-width:380px}
+  .log .lh,.log .lr{grid-template-columns:30px 1fr 54px 112px;gap:8px;font-size:10px}
+  .nx{padding:3px 5px;font-size:9px}
+  header.reg{font-size:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="reg mono">
+  <div>
+    <span class="tick"></span>Centre spatial — Kourou · Guyane française<br>
+    <span style="padding-left:14px" data-l="fr">Service de contrôle d'accès · registre 001</span>
+    <span style="padding-left:14px" data-l="en">Access control service · register 001</span>
+  </div>
+  <div class="r">
+    Dossier 000&nbsp;/&nbsp;10<br>An 0<br>
+    <span class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" aria-pressed="true">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button>
+    </span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="photo">
+    <svg viewBox="0 0 328 394" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="fence" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0 L34 34 M34 0 L0 34" stroke="#0A1116" stroke-opacity=".34" stroke-width="1.15" fill="none"/></pattern>
+        <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="softer"><feGaussianBlur stdDeviation="15"/></filter>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB0B8"/><stop offset=".52" stop-color="#7C8F9A"/><stop offset="1" stop-color="#5E7280"/></linearGradient>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3CDD2" stop-opacity=".92"/><stop offset="1" stop-color="#8FA2AC" stop-opacity=".22"/></linearGradient>
+      </defs>
+      <rect width="328" height="394" fill="url(#sky)"/>
+      <g filter="url(#softer)" opacity=".55">
+        <rect x="14" y="0" width="62" height="300" fill="#3E5260"/><rect x="252" y="0" width="70" height="300" fill="#3E5260"/>
+        <rect x="132" y="0" width="58" height="212" fill="#2B3B47"/><rect x="196" y="34" width="46" height="178" fill="#33454F"/>
+        <circle cx="228" cy="150" r="7" fill="#C9B27E" opacity=".8"/>
+      </g>
+      <rect y="300" width="328" height="94" fill="#4A5F6C" opacity=".7"/>
+      <g filter="url(#soft)" opacity=".9">
+        <ellipse cx="164" cy="150" rx="52" ry="63" fill="url(#fade)"/>
+        <path d="M76 394 C82 288 118 232 164 232 C210 232 246 288 252 394 Z" fill="url(#fade)"/>
+      </g>
+      <g stroke="#D2DDE2" stroke-opacity=".28" stroke-width="1"><path d="M28 -10 L14 90 M88 30 L74 140 M148 -20 L134 70 M208 40 L194 150 M268 0 L254 110 M308 60 L294 170 M58 120 L44 230 M178 140 L164 250 M238 180 L224 290 M118 200 L104 310"/></g>
+      <path d="M164 214 C150 250 176 268 160 306" stroke="#E4B79B" stroke-opacity=".92" stroke-width="1.6" fill="none"/>
+      <circle cx="160" cy="311" r="5.5" stroke="#E4B79B" stroke-opacity=".92" stroke-width="1.6" fill="none"/>
+      <path d="M160 316 L160 331 M160 324 L166 324 M160 329 L165 329" stroke="#E4B79B" stroke-opacity=".92" stroke-width="1.6" fill="none"/>
+      <rect width="328" height="394" fill="url(#fence)"/>
+    </svg>
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="rec mono"><i></i>REC</span>
+    <div class="cap mono"><span data-l="fr">Image de contrôle</span><span data-l="en">Control image</span> · <span id="tc">00:41:12</span></div>
+  </div>
+
+  <div class="fields">
+    <div class="row"><span class="k mono" data-l="fr">Sujet</span><span class="k mono" data-l="en">Subject</span><span class="v">Moreau, Lila</span></div>
+    <div class="row"><span class="k mono" data-l="fr">Fonction</span><span class="k mono" data-l="en">Role</span>
+      <span class="v" data-l="fr">Visiteuse — accès temporaire</span><span class="v" data-l="en">Visitor — temporary access</span></div>
+    <div class="row"><span class="k mono" data-l="fr">Statut du badge</span><span class="k mono" data-l="en">Badge status</span>
+      <span class="v rev" data-l="fr">Révoqué</span><span class="v rev" data-l="en">Revoked</span></div>
+    <div class="row" style="border-bottom:0"><span class="k mono">Observation</span>
+      <span class="v note" data-l="fr">badge non restitué</span><span class="v note" data-l="en">badge not returned</span></div>
+  </div>
+</div>
+
+<div class="title">
+  <h1>Année<br>Zéro</h1>
+  <p class="sub" data-l="fr">Aucun endroit sûr</p><p class="sub" data-l="en">No safe ground</p>
+  <p class="tag" data-l="fr">Elle est filmée. Elle filme aussi.</p><p class="tag" data-l="en">She is filmed. She films too.</p>
+</div>
+
+<section aria-labelledby="dossier">
+  <div class="sh mono"><span id="dossier" data-l="fr">Dossier</span><span data-l="en">File</span><span>001</span></div>
+  <div class="prose">
+    <p data-l="fr">Kourou, Guyane française. Le centre spatial d'où l'Europe envoie ses fusées, sur une côte d'Amérique du Sud qui est encore la France.</p>
+    <p data-l="en">Kourou, French Guiana. The space centre Europe launches its rockets from, on a stretch of South American coast that is still France.</p>
+    <p data-l="fr">Lila Moreau y entre avec un badge temporaire. Le badge est révoqué. Elle ne le rend pas.</p>
+    <p data-l="en">Lila Moreau comes in on a temporary badge. The badge is revoked. She doesn't hand it back.</p>
+    <p data-l="fr">Dix épisodes, au format vertical, en français sous-titré. Ce que l'institution enregistre sur elle, et ce qu'elle enregistre en retour.</p>
+    <p data-l="en">Ten episodes, vertical format, in French with subtitles. What the institution records about her, and what she records back.</p>
+  </div>
+</section>
+
+<section class="log" aria-labelledby="journal">
+  <div class="sh mono"><span id="journal" data-l="fr">Journal d'accès</span><span data-l="en">Access log</span><span>10</span></div>
+  <div class="lh mono"><span>Nº</span><span data-l="fr">Épisode</span><span data-l="en">Episode</span><span data-l="fr">Durée</span><span data-l="en">Length</span><span data-l="fr">Accès</span><span data-l="en">Access</span></div>
+  <div class="lr"><span class="n">01</span><span class="t" data-l="fr">Le badge</span><span class="t" data-l="en">The badge</span><span class="h">00:41</span><span class="ok" data-l="fr">Accordé</span><span class="ok" data-l="en">Granted</span></div>
+  <div class="lr"><span class="n">02</span><span class="t"><i class="bar" style="width:38%"></i></span><span class="h">00:38</span><span class="ok" data-l="fr">Accordé</span><span class="ok" data-l="en">Granted</span></div>
+  <div class="lr"><span class="n">03</span><span class="t"><i class="bar" style="width:55%"></i></span><span class="h">00:44</span><span class="ok" data-l="fr">Accordé</span><span class="ok" data-l="en">Granted</span></div>
+  <div class="lr"><span class="n">04</span><span class="t"><i class="bar" style="width:29%"></i></span><span class="h">00:36</span><span class="an" data-l="fr">Anomalie</span><span class="an" data-l="en">Anomaly</span></div>
+  <div class="lr"><span class="n">05</span><span class="t"><i class="bar" style="width:47%"></i></span><span class="h">00:52</span><span class="ok" data-l="fr">Accordé</span><span class="ok" data-l="en">Granted</span></div>
+  <div class="lr"><span class="n">06</span><span class="t"><i class="bar" style="width:33%"></i></span><span class="h">00:40</span><span class="an" data-l="fr">Anomalie</span><span class="an" data-l="en">Anomaly</span></div>
+  <div class="lr"><span class="n">07</span><span class="t"><i class="bar" style="width:61%"></i></span><span class="h">00:47</span><span class="an" data-l="fr">Anomalie</span><span class="an" data-l="en">Anomaly</span></div>
+  <div class="lr"><span class="n">08</span><span class="t"><i class="bar" style="width:26%"></i></span><span class="h">00:39</span><span class="rv" data-l="fr">Refusé</span><span class="rv" data-l="en">Denied</span></div>
+  <div class="lr"><span class="n">09</span><span class="t"><i class="bar" style="width:44%"></i></span><span class="h">00:55</span><span class="rv" data-l="fr">Refusé</span><span class="rv" data-l="en">Denied</span></div>
+  <div class="lr last"><span class="n">10</span><span class="t"><i class="bar" style="width:52%"></i></span><span class="h">—:—</span><span><span class="nx" data-l="fr">Sujet non identifié</span><span class="nx" data-l="en">Subject unidentified</span></span></div>
+  <p class="note2 mono" data-l="fr">Épisodes 02 à 10 : caviardés jusqu'à diffusion.</p>
+  <p class="note2 mono" data-l="en">Episodes 02 to 10: redacted until release.</p>
+</section>
+
+<section aria-labelledby="credits">
+  <div class="sh mono"><span id="credits" data-l="fr">Générique</span><span data-l="en">Credits</span><span>002</span></div>
+  <div class="credits">
+    <div><span class="k mono" data-l="fr">Un projet de</span><span class="k mono" data-l="en">A project by</span><span class="v">Pól Ó Géibheannaigh</span></div>
+    <div><span class="k mono" data-l="fr">Production</span><span class="k mono" data-l="en">Production</span><span class="v">Soma</span></div>
+    <div><span class="k mono" data-l="fr">Format</span><span class="k mono" data-l="en">Format</span>
+      <span class="v" data-l="fr">10 épisodes · vertical · français sous-titré</span><span class="v" data-l="en">10 episodes · vertical · French, subtitled</span></div>
+    <div class="contact"><span class="k mono">Contact</span><a href="mailto:ogeibheannaigh@me.com">ogeibheannaigh@me.com</a></div>
+  </div>
+</section>
+
+<footer class="mono">
+  <div><span class="disc" data-l="fr">Personnage IA fictionnel</span><span class="disc" data-l="en">Fictional AI character</span><br>
+    <span data-l="fr">Lila Moreau est un personnage de fiction.</span><span data-l="en">Lila Moreau is a fictional character.</span></div>
+  <div style="text-align:right">
+    <span data-l="fr">Œuvre de fiction. Aucune institution réelle n'est associée à ce projet.</span>
+    <span data-l="en">A work of fiction. No real institution is associated with this project.</span><br>
+    © 2026 Pól Ó Géibheannaigh · Soma
+  </div>
+</footer>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){root.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('az-lang',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  var saved=null;try{saved=localStorage.getItem('az-lang')}catch(e){}
+  if(saved)set(saved);
+  var tc=document.getElementById('tc'),s=41*60+12;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(function(){s++;var h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;
+      tc.textContent=[h,m,x].map(function(v){return String(v).padStart(2,'0')}).join(':')},1000);}
+})();
+</script>
+</body>
+</html>
